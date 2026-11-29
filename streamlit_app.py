@@ -64,13 +64,7 @@ st.write('Repo id:', repr(REPO_ID))
 st.write('Token present:', bool(HF_TOKEN),
          '| starts with hf_:', str(HF_TOKEN).startswith('hf_'),
          '| length:', len(str(HF_TOKEN or '')))
-try:
-    api = HfApi(token=HF_TOKEN)
-    st.write('Token belongs to:', api.whoami()['name'])
-    st.write('Files in repo:', api.list_repo_files(REPO_ID))
-except Exception as e:
-    st.error(f'{type(e).__name__}: {str(e)[:300]}')
-st.stop()
+
 tok, model, info = load_model(REPO_ID, HF_TOKEN)
 
 # ------------------------------- sidebar -------------------------------
